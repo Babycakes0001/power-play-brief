@@ -1,0 +1,198 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0a0e1a">
+<meta name="robots" content="noindex,nofollow">
+<title>The Power Play — Strategic Brief</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700&family=Inter:wght@300;400;500;600;700&family=JetBrains+Mono:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#0a0e1a; --bg-2:#0e1424; --bg-3:#070a13;
+    --line:#1c2436; --line-bright:#2a3650;
+    --ink:#f0f3fa; --ink-soft:#aab4c8; --ink-dim:#6e7a93;
+    --amber:#ffb000; --amber-soft:#ffd166;
+    --blue:#3d8bff; --blue-soft:#7fb0ff;
+    --green:#34d399;
+    --grad:linear-gradient(135deg,#ffb000 0%,#3d8bff 100%);
+  }
+  *,*::before,*::after{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{font-family:'Inter',system-ui,sans-serif;background:var(--bg);color:var(--ink-soft);
+    font-size:16px;line-height:1.65;-webkit-font-smoothing:antialiased;overflow-x:hidden;min-height:100vh;}
+  body::before{content:"";position:fixed;inset:0;pointer-events:none;z-index:0;background:
+    radial-gradient(ellipse at 12% 0%,rgba(255,176,0,0.10),transparent 55%),
+    radial-gradient(ellipse at 88% 100%,rgba(61,139,255,0.10),transparent 55%);}
+  .wrap{max-width:760px;margin:0 auto;padding:0 26px;position:relative;z-index:1;}
+
+  /* header */
+  header{padding:56px 0 30px;border-bottom:1px solid var(--line);}
+  .stamp{display:inline-flex;align-items:center;gap:8px;font-family:'JetBrains Mono',monospace;
+    font-size:10.5px;font-weight:700;letter-spacing:0.22em;text-transform:uppercase;color:var(--amber);
+    padding:6px 13px;border:1px solid rgba(255,176,0,0.3);border-radius:100px;
+    background:rgba(255,176,0,0.06);margin-bottom:20px;}
+  .stamp::before{content:"";width:6px;height:6px;border-radius:50%;background:var(--amber);
+    box-shadow:0 0 8px var(--amber);}
+  h1{font-family:'Space Grotesk',sans-serif;font-size:clamp(34px,6vw,52px);font-weight:700;
+    line-height:1.04;letter-spacing:-0.025em;color:var(--ink);margin-bottom:14px;}
+  h1 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;}
+  .dek{font-size:17px;color:var(--ink-soft);max-width:600px;line-height:1.6;}
+  .meta{display:flex;flex-wrap:wrap;gap:10px 26px;margin-top:20px;
+    font-family:'JetBrains Mono',monospace;font-size:11.5px;color:var(--ink-dim);letter-spacing:0.03em;}
+  .meta b{color:var(--ink);font-weight:600;}
+
+  /* sections */
+  section{padding:34px 0;border-bottom:1px solid var(--line);}
+  section:last-of-type{border-bottom:none;}
+  .lab{font-family:'JetBrains Mono',monospace;font-size:10.5px;font-weight:700;
+    letter-spacing:0.2em;text-transform:uppercase;color:var(--blue);margin-bottom:12px;}
+  h2{font-family:'Space Grotesk',sans-serif;font-size:clamp(22px,3.4vw,30px);font-weight:700;
+    line-height:1.15;letter-spacing:-0.02em;color:var(--ink);margin-bottom:16px;}
+  h2 em{font-style:normal;background:var(--grad);-webkit-background-clip:text;background-clip:text;
+    -webkit-text-fill-color:transparent;}
+  p{font-size:16px;color:var(--ink-soft);line-height:1.7;margin-bottom:14px;}
+  p strong{color:var(--ink);font-weight:600;}
+  .lead-stmt{font-size:19px;color:var(--ink);line-height:1.55;font-weight:500;
+    padding:18px 22px;background:rgba(61,139,255,0.06);border-left:3px solid var(--blue);
+    border-radius:0 10px 10px 0;margin:4px 0 18px;}
+
+  ul{list-style:none;margin:10px 0;padding:0;}
+  li{position:relative;padding:9px 0 9px 26px;font-size:15.5px;line-height:1.6;
+    color:var(--ink-soft);border-bottom:1px dashed var(--line);}
+  li:last-child{border-bottom:none;}
+  li::before{content:"→";position:absolute;left:0;top:9px;font-family:'JetBrains Mono',monospace;
+    font-weight:700;color:var(--amber);}
+  li strong{color:var(--ink);font-weight:600;}
+
+  /* numbered play */
+  ol{list-style:none;counter-reset:p;margin:12px 0;padding:0;}
+  ol li{counter-increment:p;padding:14px 0 14px 44px;border-bottom:1px solid var(--line);}
+  ol li::before{content:counter(p);position:absolute;left:0;top:11px;
+    font-family:'Space Grotesk',sans-serif;font-weight:700;font-size:16px;color:var(--bg);
+    background:var(--grad);width:26px;height:26px;border-radius:7px;
+    display:flex;align-items:center;justify-content:center;}
+
+  /* fact grid */
+  .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--line);
+    border:1px solid var(--line);border-radius:10px;overflow:hidden;margin:8px 0;}
+  .fact{background:var(--bg-2);padding:16px 18px;}
+  .fact .k{font-family:'JetBrains Mono',monospace;font-size:10px;letter-spacing:0.14em;
+    text-transform:uppercase;color:var(--blue);margin-bottom:5px;}
+  .fact .v{font-size:15px;color:var(--ink);font-weight:600;line-height:1.3;}
+  .fact .v span{display:block;font-size:12.5px;color:var(--ink-dim);font-weight:400;margin-top:2px;}
+
+  /* guardrail */
+  .guard{display:grid;grid-template-columns:1fr;gap:12px;margin:8px 0;}
+  @media(min-width:560px){.guard{grid-template-columns:1fr 1fr;}}
+  .guard-card{padding:18px 20px;border-radius:10px;border:1px solid var(--line);}
+  .guard-card.no{background:rgba(255,80,80,0.05);border-color:rgba(255,80,80,0.25);}
+  .guard-card.yes{background:rgba(52,211,153,0.05);border-color:rgba(52,211,153,0.25);}
+  .guard-card .h{font-family:'JetBrains Mono',monospace;font-size:11px;font-weight:700;
+    letter-spacing:0.1em;text-transform:uppercase;margin-bottom:8px;}
+  .guard-card.no .h{color:#ff7a7a;}
+  .guard-card.yes .h{color:var(--green);}
+  .guard-card p{font-size:14px;margin:0;color:var(--ink-soft);}
+
+  /* close */
+  .close-block{background:linear-gradient(135deg,var(--bg-2) 0%,var(--bg-3) 100%);
+    border:1px solid var(--line-bright);border-radius:16px;padding:30px 28px;margin-top:8px;}
+  .close-block h2{margin-bottom:12px;}
+  .close-block p{font-size:16px;}
+
+  footer{padding:32px 0 56px;text-align:center;font-family:'JetBrains Mono',monospace;
+    font-size:11px;color:var(--ink-dim);letter-spacing:0.08em;}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <header>
+    <span class="stamp">Strategic Brief · Internal</span>
+    <h1>The Power Play: <em>own the bottleneck.</em></h1>
+    <p class="dek">Micronuclear power, Adelanto as the first municipal deployment, and the copy-paste path to a repeatable infrastructure position underneath the entire AI buildout.</p>
+    <div class="meta">
+      <div><b>From:</b> Mike</div>
+      <div><b>Re:</b> Adelanto / micronuclear / the real AI pickaxe</div>
+      <div><b>Status:</b> recommended path — let's move</div>
+    </div>
+  </header>
+
+  <section>
+    <div class="lab">// the thesis</div>
+    <h2>The pickaxe for AI isn't chips. <em>It's power.</em></h2>
+    <p class="lead-stmt">Everyone is racing to sell microchips. The real bottleneck sits one level deeper — AI is energy-bound. Data centers are outrunning the grid. Whoever controls the power sits <strong>upstream of every AI company on earth.</strong></p>
+    <p>HITL Score is our legal layer — defensible, can't go obsolete. But the empire-scale play is the thing every AI buildout actually runs on: <strong>electricity we control.</strong> And the window to get positioned is open right now — and closing fast.</p>
+  </section>
+
+  <section>
+    <div class="lab">// why now</div>
+    <h2>The window is real — and timed.</h2>
+    <ul>
+      <li><strong>Zero</strong> microreactors are commercially operating in the US today. Nobody has done a city yet. The municipal lane is wide open.</li>
+      <li>The regulatory door just opened: <strong>Executive Order 14300</strong> + the NRC's new <strong>Part 57</strong> framework (May 2026) cut licensing from <em>years</em> to <strong>6–12 months.</strong></li>
+      <li>Russia's HALEU fuel monopoly ends 2028. The US is scrambling — <strong>$2.7B</strong> deployed to rebuild domestic capacity. The entire sector is moving <em>now.</em></li>
+    </ul>
+  </section>
+
+  <section>
+    <div class="lab">// the play</div>
+    <h2>Adelanto goes first. Then it's <em>copy-paste.</em></h2>
+    <p>Adelanto becomes the <strong>first municipal microreactor deployment in America</strong> — a city that goes off-grid, no longer dependent on Edison. Once the model is proven in one city, every city wants it. It's the same replication engine as HITL Score — just a far bigger fuel source.</p>
+  </section>
+
+  <section>
+    <div class="lab">// what we push</div>
+    <h2>The path — three moves.</h2>
+    <ol>
+      <li><strong>Court the reactor manufacturers</strong> — Westinghouse eVinci, Oklo, Radiant, NANO Nuclear. They need exactly what Adelanto offers: an eager, fast-permitting, pro-development municipal site with a mayor who wants to be first.</li>
+      <li><strong>Get Adelanto into the manufacturer queue early.</strong> "First" means securing a production slot — and slots fill. Speed is the advantage.</li>
+      <li><strong>Position us as the repeatable deployment partner</strong> — not a one-city customer. The deployment model, the logistics, the city playbook: that's the copy-paste empire, not a single plant.</li>
+    </ol>
+  </section>
+
+  <section>
+    <div class="lab">// the landscape</div>
+    <h2>The homework, at a glance.</h2>
+    <div class="facts">
+      <div class="fact"><div class="k">Unit Output</div><div class="v">1–20 MW<span>~800 homes per MW</span></div></div>
+      <div class="fact"><div class="k">Refuel Cycle</div><div class="v">8–10 years<span>sealed-swap units run longer</span></div></div>
+      <div class="fact"><div class="k">Fuel</div><div class="v">HALEU<span>supply is the real bottleneck</span></div></div>
+      <div class="fact"><div class="k">Licensing</div><div class="v">6–12 months<span>under new NRC Part 57</span></div></div>
+    </div>
+    <p style="margin-top:16px;"><strong>Who's actually building:</strong> Westinghouse eVinci (5 MW, testing 2026) · Oklo (already deploying at Eielson Air Force Base, targeting 2027) · Radiant (commercial ~2028) · NANO Nuclear (first to file an NRC construction permit).</p>
+  </section>
+
+  <section>
+    <div class="lab">// the guardrail</div>
+    <h2>Where to aim — and where not to.</h2>
+    <div class="guard">
+      <div class="guard-card no">
+        <div class="h">✕ Not this</div>
+        <p>A HALEU enrichment plant in Adelanto. Those sites are already locked (Ohio, Kentucky, Tennessee), national-security-grade, and not sitable like a data center.</p>
+      </div>
+      <div class="guard-card yes">
+        <div class="h">✓ This</div>
+        <p>First municipal reactor deployment, plus a downstream fuel-handling / reactor-staging logistics hub. Real, fundable, and repeatable to every city after.</p>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="close-block">
+      <div class="lab">// the ask</div>
+      <h2>The move — let's get positioned.</h2>
+      <p><strong>1.</strong> Bring in the nuclear expertise on our side of the table and pressure-test the design + fuel + timeline questions.</p>
+      <p><strong>2.</strong> Open the conversation with one or two reactor manufacturers — get Adelanto on the radar as a first-mover municipal site before the queue fills.</p>
+      <p><strong>3.</strong> Frame Adelanto's package: first municipal deployment + logistics hub. That's the position that copy-pastes.</p>
+      <p style="margin-bottom:0;color:var(--ink);"><strong>This is the path I think we push. The window's open now — let's move while it is.</strong></p>
+    </div>
+  </section>
+
+</div>
+<footer>// strategic brief · the power play · 2026</footer>
+</body>
+</html>
